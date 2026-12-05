@@ -7,7 +7,7 @@ export function SiteHeader() {
         <Link href="/" className="font-semibold tracking-tight">
           WorkBot
         </Link>
-        <nav className="text-sm">
+        <nav aria-label="Main" className="text-sm">
           <Link
             href="/settings"
             className="text-muted-foreground transition-colors hover:text-foreground"
