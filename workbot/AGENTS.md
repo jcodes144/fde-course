@@ -1,3 +1,44 @@
+# WorkBot
+
+WorkBot is a web app built with Next.js (App Router), TypeScript, Tailwind CSS
+and shadcn/ui. It is at the scaffold stage: no features yet.
+
+## Commands
+
+The app lives in `workbot/`; run these commands from that folder. The CI
+workflow is at `.github/workflows/check.yml` in the repository root.
+
+| Command                           | What it does                              |
+| --------------------------------- | ----------------------------------------- |
+| `pnpm install`                    | Install dependencies                      |
+| `pnpm dev`                        | Run the development server                |
+| `pnpm check`                      | ESLint, Prettier, tsc and next build      |
+| `pnpm lint`                       | ESLint only                               |
+| `pnpm typecheck`                  | Generate route types, then run tsc        |
+| `pnpm format`                     | Rewrite files with Prettier               |
+| `pnpm build` / `pnpm start`       | Build for production, then serve it       |
+| `pnpm dlx shadcn@latest add NAME` | Generate a component into the source tree |
+
+Run `pnpm check` before every commit. CI runs the same command on pushes to
+`main` and on pull requests.
+
+## Conventions
+
+- **Where files go**
+  - `src/app/`: routes. A folder is a route, `page.tsx` is its page, `route.ts`
+    is an API endpoint and `layout.tsx` wraps its children.
+  - `src/components/`: shared components.
+  - `src/components/ui/`: shadcn/ui components. They are our code; edit them
+    when needed.
+  - `src/lib/`: everything else that is shared and is not a component.
+- **Imports** use the `@/` alias for anything under `src/`.
+- **Server Components by default.** Add `"use client"` only for state, effects,
+  event handlers or browser APIs, and put it on the smallest component that
+  needs it.
+- **Environment variables** are read only in `src/lib/env.ts`. Everything else
+  imports `env` from `@/lib/env`. Never commit `.env*` files.
+- **Packages** are managed with pnpm. Commit `pnpm-lock.yaml`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
