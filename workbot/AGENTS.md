@@ -1,7 +1,7 @@
 # WorkBot
 
 WorkBot is a web app built with Next.js (App Router), TypeScript, Tailwind CSS
-and shadcn/ui. It is at the scaffold stage: no features yet.
+and shadcn/ui. `GET /api/health` reports the deployed commit.
 
 ## Commands
 
@@ -35,8 +35,8 @@ Run `pnpm check` before every commit. CI runs the same command on pushes to
 - **Server Components by default.** Add `"use client"` only for state, effects,
   event handlers or browser APIs, and put it on the smallest component that
   needs it.
-- **Environment variables** are read only in `src/lib/env.ts`. Everything else
-  imports `env` from `@/lib/env`. Never commit `.env*` files.
+- **Environment variables** are read only in `src/lib/config.ts`. Everything
+  else imports `config` from `@/lib/config`. Never commit `.env*` files.
 - **Packages** are managed with pnpm. Commit `pnpm-lock.yaml`.
 
 <!-- BEGIN:nextjs-agent-rules -->
