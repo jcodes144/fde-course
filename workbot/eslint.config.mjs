@@ -7,14 +7,14 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/lib/env.ts"],
+    ignores: ["src/lib/config.ts"],
     rules: {
       "no-restricted-properties": [
         "error",
         {
           object: "process",
           property: "env",
-          message: "Read environment variables through @/lib/env.",
+          message: "Read environment variables through @/lib/config.",
         },
       ],
     },
