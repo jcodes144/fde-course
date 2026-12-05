@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
+import { Suspense } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -22,7 +24,9 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             Deployment
-            <Badge variant="secondary">{config.environment}</Badge>
+            <Suspense fallback={<Badge variant="secondary">…</Badge>}>
+              <EnvironmentBadge />
+            </Suspense>
           </CardTitle>
           <CardDescription>
             The environment this instance runs in and the commit it serves.
@@ -31,10 +35,26 @@ export default function SettingsPage() {
         <CardContent>
           <dl className="flex gap-6 text-sm">
             <dt className="text-muted-foreground">Commit</dt>
-            <dd className="font-mono">{config.commit}</dd>
+            <dd className="font-mono">
+              <Suspense fallback="…">
+                <Commit />
+              </Suspense>
+            </dd>
           </dl>
         </CardContent>
       </Card>
     </main>
   );
+}
+
+// Read at request time, not build time, so the page shows what the running
+// server has.
+async function EnvironmentBadge() {
+  await io();
+  return <Badge variant="secondary">{config.environment}</Badge>;
+}
+
+async function Commit() {
+  await io();
+  return config.commit;
 }
