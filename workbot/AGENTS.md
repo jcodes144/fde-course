@@ -1,7 +1,8 @@
 # WorkBot
 
 WorkBot is a web app built with Next.js (App Router), TypeScript, Tailwind CSS
-and shadcn/ui. `GET /api/health` reports the deployed commit.
+and shadcn/ui. `GET /api/health` reports the deployed commit, and `/settings`
+shows the environment and commit.
 
 ## Commands
 
